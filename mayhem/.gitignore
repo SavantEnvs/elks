@@ -1,0 +1,2 @@
+# build.sh output (fuzz binaries + normal-flag oracle builds)
+out/

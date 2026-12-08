@@ -1,0 +1,11 @@
+project: savantenvs/elks
+target: fsck_dos
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/fsck_dos -f -n @@
+    afl: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fsck_dos/testsuite

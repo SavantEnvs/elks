@@ -1,0 +1,11 @@
+project: savantenvs/elks
+target: os2toelks
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/os2toelks -f elks -o /dev/null @@
+    afl: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/os2toelks/testsuite
