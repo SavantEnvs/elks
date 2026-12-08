@@ -1,0 +1,5 @@
+# Per-Dockerfile ignore for `docker build -f mayhem/Dockerfile .` — overrides upstream's root
+# .dockerignore, which drops .git (the commit image must carry full history).
+mayhem/out/
+*.o
+*.a
