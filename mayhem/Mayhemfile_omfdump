@@ -1,0 +1,11 @@
+project: savantenvs/elks
+target: omfdump
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/omfdump @@
+    afl: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/omfdump/testsuite

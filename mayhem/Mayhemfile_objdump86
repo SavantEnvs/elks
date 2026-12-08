@@ -1,0 +1,11 @@
+project: savantenvs/elks
+target: objdump86
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/objdump86 -s -d @@
+    afl: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/objdump86/testsuite

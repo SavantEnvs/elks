@@ -1,0 +1,11 @@
+project: savantenvs/elks
+target: omf2elf
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/omf2elf -o out.o @@
+    afl: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/omf2elf/testsuite
